@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Grace Community Church</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<style>
+  :root {
+    --navy: #0D1B3E;
+    --navy-mid: #162554;
+    --navy-light: #1E3070;
+    --gold: #C9A84C;
+    --gold-light: #E2C47A;
+    --gold-pale: #F5E6C0;
+    --white: #FFFFFF;
+    --off-white: #FAF8F3;
+    --gray-light: #F0EDE6;
+    --gray-mid: #9A9A9A;
+    --text-dark: #1A1A2E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ===== TOPBAR ===== */
+  .topbar {
+    background: var(--navy);
+    color: var(--gold-light);
+    font-size: 0.78rem;
+    padding: 8px 0;
+    text-align: center;
+    letter-spacing: 0.04em;
+  }
+  .topbar span { margin: 0 18px; }
+  .topbar i { margin-right: 5px; color: var(--gold); }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--white);
+    border-bottom: 2px solid var(--gold);
+    box-shadow: 0 2px 20px rgba(13,27,62,0.12);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 46px; height: 46px;
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid var(--gold);
+  }
+  .logo-icon i { color: var(--gold); font-size: 1.3rem; }
+  .logo-text { line-height: 1.2; }
+  .logo-text strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--navy);
+    font-weight: 700;
+  }
+  .logo-text span {
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 4px;
+    align-items: center;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--navy);
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 7px 12px;
+    border-radius: 4px;
+    letter-spacing: 0.03em;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); background: var(--gray-light); }
+  .nav-links .btn-give {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy) !important;
+    font-weight: 600;
+    padding: 9px 18px;
+    border-radius: 25px;
+    box-shadow: 0 2px 10px rgba(201,168,76,0.4);
+    transition: transform 0.2s, box-shadow 0.2s !important;
+  }
+  .nav-links .btn-give:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 18px rgba(201,168,76,0.55) !important;
+    background: var(--gray-light) !important;
+  }
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 5px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--navy); border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  /* ===== HERO ===== */
+  #home {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(135deg, rgba(13,27,62,0.92) 0%, rgba(22,37,84,0.78) 50%, rgba(13,27,62,0.88) 100%),
+      url('https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=1600&q=80') center/cover no-repeat;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 60% 50%, rgba(201,168,76,0.08) 0%, transparent 60%);
+  }
+  /* Animated cross */
+  .hero-cross {
+    position: absolute;
+    right: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.07;
+    font-size: 22rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 120px 24px 80px;
+    width: 100%;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--gold);
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+    font-weight: 500;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: ''; display: block;
+    width: 30px; height: 1px;
+    background: var(--gold);
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5.2rem);
+    color: var(--white);
+    font-weight: 700;
+    line-height: 1.08;
+    max-width: 680px;
+    margin-bottom: 24px;
+  }
+  .hero-title em { color: var(--gold-light); font-style: italic; }
+  .hero-verse {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.8);
+    font-style: italic;
+    max-width: 520px;
+    margin-bottom: 42px;
+    line-height: 1.6;
+  }
+  .hero-verse cite {
+    display: block;
+    font-style: normal;
+    font-size: 0.8rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-top: 6px;
+    font-family: 'Inter', sans-serif;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy);
+    padding: 15px 32px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 4px 24px rgba(201,168,76,0.45);
+    transition: all 0.25s;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(201,168,76,0.6);
+  }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--white);
+    padding: 14px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 2px solid rgba(255,255,255,0.5);
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,168,76,0.08);
+  }
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 60px;
+    flex-wrap: wrap;
+  }
+  .stat { text-align: left; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: var(--gold);
+    font-weight: 700;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .stat-divider {
+    width: 1px;
+    background: rgba(201,168,76,0.3);
+    align-self: stretch;
+  }
+
+  /* ===== ANNOUNCEMENT TICKER ===== */
+  .announcement-bar {
+    background: var(--gold);
+    padding: 12px 0;
+    overflow: hidden;
+  }
+  .ticker-inner {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    white-space: nowrap;
+    animation: ticker 30s linear infinite;
+  }
+  .ticker-inner:hover { animation-play-state: paused; }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--navy);
+    padding: 0 40px;
+    letter-spacing: 0.04em;
+  }
+  .ticker-item::after {
+    content: '✦';
+    color: var(--navy-light);
+    font-size: 0.6rem;
+  }
+
+  /* ===== SECTION COMMONS ===== */
+  section { padding: 90px 24px; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gold);
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .section-tag i { font-size: 0.7rem; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--navy);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 18px;
+  }
+  .section-sub {
+    font-size: 1rem;
+    color: #555;
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 50px;
+  }
+  .gold-line {
+    width: 60px; height: 3px;
+    background: linear-gradient(to right, var(--gold), var(--gold-light));
+    border-radius: 2px;
+    margin-bottom: 22px;
+  }
+
+  /* ===== ABOUT ===== */
+  #about { background: var(--off-white); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img-main {
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+  }
+  .about-img-accent {
+    position: absolute;
+    bottom: -28px;
+    right: -28px;
+    width: 200px; height: 200px;
+    border: 4px solid var(--gold);
+    border-radius: 4px;
+    background: url('https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80') center/cover;
+  }
+  .about-badge {
+    position: absolute;
+    top: 24px; left: -24px;
+    background: var(--navy);
+    color: var(--gold);
+    padding: 18px 20px;
+    border-radius: 4px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    box-shadow: 0 8px 30px rgba(13,27,62,0.3);
+  }
+  .about-badge strong { display: block; font-size: 2.4rem; line-height: 1; }
+  .about-badge span { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-light); }
+  .values-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 30px;
+  }
+  .value-card {
+    background: var(--white);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 8px;
+    padding: 20px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .value-card:hover { border-color: var(--gold); box-shadow: 0 4px 20px rgba(201,168,76,0.15); }
+  .value-card i { color: var(--gold); font-size: 1.5rem; margin-bottom: 10px; }
+  .value-card h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--navy); margin-bottom: 5px; }
+  .value-card p { font-size: 0.82rem; color: #666; line-height: 1.5; }
+
+  /* ===== MINISTRIES ===== */
+  #ministries { background: var(--white); }
+  .ministries-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .ministry-card {
+    background: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(13,27,62,0.08);
+    transition: transform 0.25s, box-shadow 0.25s;
+    border: 1px solid rgba(201,168,76,0.15);
+  }
+  .ministry-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(13,27,62,0.15); }
+  .ministry-img {
+    height: 200px;
+    position: relative;
+    overflow: hidden;
+  }
+  .ministry-img img { width:100%; height:100%; object-fit:cover; transition: transform 0.4s; }
+  .ministry-card:hover .ministry-img img { transform: scale(1.05); }
+  .ministry-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(13,27,62,0.7), transparent);
+  }
+  .ministry-icon-badge {
+    position: absolute;
+    top: 14px; right: 14px;
+    width: 42px; height: 42px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ministry-icon-badge i { color: var(--navy); font-size: 1rem; }
+  .ministry-body { padding: 22px; }
+  .ministry-body h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--navy); margin-bottom: 8px; }
+  .ministry-body p { font-size: 0.85rem; color: #666; line-height: 1.6; margin-bottom: 16px; }
+  .ministry-body a {
+    font-size: 0.8rem; font-weight: 600; color: var(--gold);
+    text-decoration: none; letter-spacing: 0.06em;
+    text-transform: uppercase; display: inline-flex; align-items: center; gap: 5px;
+    transition: gap 0.2s;
+  }
+  .ministry-body a:hover { gap: 10px; }
+
+  /* ===== SERMONS ===== */
+  #sermons { background: var(--navy); }
+  #sermons .section-title { color: var(--white); }
+  #sermons .section-sub { color: rgba(255,255,255,0.6); }
+  .sermons-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .sermon-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 0.25s, background 0.25s;
+  }
+  .sermon-card:hover { border-color: var(--gold); background: rgba(201,168,76,0.05); }
+  .sermon-video {
+    position: relative;
+    height: 185px;
+    background: #000;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .sermon-thumb {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0.6;
+  }
+  .play-btn {
+    position: absolute;
+    width: 56px; height: 56px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+  .play-btn:hover { transform: scale(1.1); background: var(--gold-light); }
+  .play-btn i { color: var(--navy); font-size: 1.2rem; margin-left: 3px; }
+  .sermon-body { padding: 18px; }
+  .sermon-date { font-size: 0.72rem; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 7px; }
+  .sermon-body h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--white); margin-bottom: 5px; line-height: 1.3; }
+  .sermon-body p { font-size: 0.8rem; color: rgba(255,255,255,0.55); margin-bottom: 14px; }
+  .sermon-meta { display: flex; justify-content: space-between; align-items: center; }
+  .sermon-speaker { font-size: 0.78rem; color: rgba(255,255,255,0.65); }
+  .sermon-speaker i { color: var(--gold); margin-right: 4px; }
+  .sermon-actions { display: flex; gap: 10px; }
+  .sermon-actions a {
+    width: 30px; height: 30px;
+    border: 1px solid rgba(201,168,76,0.35);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+    font-size: 0.75rem;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .sermon-actions a:hover { background: var(--gold); color: var(--navy); }
+
+  /* ===== EVENTS ===== */
+  #events { background: var(--off-white); }
+  .events-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 48px;
+    align-items: start;
+  }
+  .events-list { display: flex; flex-direction: column; gap: 16px; }
+  .event-item {
+    background: var(--white);
+    border-radius: 8px;
+    display: flex;
+    gap: 20px;
+    padding: 22px;
+    border: 1px solid rgba(201,168,76,0.15);
+    transition: box-shadow 0.2s, border-color 0.2s;
+    cursor: pointer;
+  }
+  .event-item:hover { box-shadow: 0 6px 28px rgba(13,27,62,0.1); border-color: var(--gold); }
+  .event-date-box {
+    min-width: 64px;
+    background: var(--navy);
+    border-radius: 6px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 12px 8px;
+  }
+  .event-date-box .eday { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); font-weight: 700; line-height: 1; }
+  .event-date-box .emon { font-size: 0.68rem; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.1em; }
+  .event-info h4 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--navy); margin-bottom: 5px; }
+  .event-info p { font-size: 0.83rem; color: #666; margin-bottom: 8px; line-height: 1.5; }
+  .event-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .event-tag {
+    font-size: 0.7rem; font-weight: 600;
+    padding: 3px 10px; border-radius: 20px;
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .tag-gold { background: var(--gold-pale); color: var(--navy); }
+  .tag-navy { background: rgba(13,27,62,0.1); color: var(--navy); }
+  .event-time { font-size: 0.75rem; color: var(--gold); font-weight: 600; }
+  .event-time i { margin-right: 3px; }
+
+  /* Mini Calendar */
+  .mini-cal {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 24px;
+    border: 1px solid rgba(201,168,76,0.25);
+    box-shadow: 0 4px 20px rgba(13,27,62,0.06);
+  }
+  .cal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .cal-header h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--navy); }
+  .cal-nav { cursor: pointer; color: var(--gold); font-size: 1rem; background: none; border: none; padding: 4px 8px; }
+  .cal-days-head {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    text-align: center; margin-bottom: 8px;
+  }
+  .cal-days-head span { font-size: 0.68rem; color: var(--gray-mid); font-weight: 600; text-transform: uppercase; padding: 4px 0; }
+  .cal-days {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    gap: 3px; text-align: center;
+  }
+  .cal-day {
+    padding: 7px 4px;
+    font-size: 0.82rem;
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--text-dark);
+    transition: background 0.15s;
+    position: relative;
+  }
+  .cal-day:hover { background: var(--gray-light); }
+  .cal-day.today { background: var(--navy); color: var(--white); font-weight: 600; }
+  .cal-day.has-event::after {
+    content: '';
+    position: absolute;
+    bottom: 3px; left: 50%; transform: translateX(-50%);
+    width: 5px; height: 5px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+  .cal-day.empty { cursor: default; }
+  .upcoming-tag { margin-top: 20px; }
+  .upcoming-tag h4 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 12px; font-weight: 600; }
+  .upcoming-mini { display: flex; flex-direction: column; gap: 10px; }
+  .um-item {
+    display: flex; gap: 10px; align-items: center;
+    padding: 10px;
+    background: var(--gray-light);
+    border-radius: 6px;
+    font-size: 0.8rem;
+  }
+  .um-dot { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+  .um-item strong { color: var(--navy); display: block; font-size: 0.8rem; }
+  .um-item span { color: var(--gray-mid); font-size: 0.73rem; }
+
+  /* ===== LEADERSHIP ===== */
+  #leadership { background: var(--white); }
+  .leadership-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .leader-card {
+    text-align: center;
+    transition: transform 0.2s;
+  }
+  .leader-card:hover { transform: translateY(-4px); }
+  .leader-img {
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--gold);
+    margin: 0 auto 16px;
+    display: block;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+  }
+  .leader-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--navy); margin-bottom: 4px; }
+  .leader-role { font-size: 0.75rem; color: var(--gold); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; margin-bottom: 10px; }
+  .leader-bio { font-size: 0.82rem; color: #666; line-height: 1.6; }
+  .leader-social { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
+  .leader-social a {
+    width: 30px; height: 30px;
+    background: var(--gray-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--navy); font-size: 0.75rem;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .leader-social a:hover { background: var(--navy); color: var(--gold); }
+
+  /* ===== PRAYER REQUEST ===== */
+  #prayer { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%); }
+  #prayer .section-title { color: var(--white); }
+  #prayer .section-sub { color: rgba(255,255,255,0.65); }
+  .prayer-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .prayer-verse {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    color: var(--white);
+    font-style: italic;
+    line-height: 1.4;
+    margin-bottom: 24px;
+  }
+  .prayer-verse cite { font-size: 0.85rem; font-style: normal; color: var(--gold); letter-spacing: 0.1em; font-family: 'Inter', sans-serif; margin-top: 8px; display: block; }
+  .prayer-promises { display: flex; flex-direction: column; gap: 16px; margin-top: 30px; }
+  .promise-item { display: flex; gap: 14px; align-items: flex-start; }
+  .promise-icon {
+    width: 38px; height: 38px; flex-shrink: 0;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .promise-icon i { color: var(--gold); font-size: 0.9rem; }
+  .promise-text strong { color: var(--white); font-size: 0.9rem; display: block; margin-bottom: 2px; }
+  .promise-text span { color: rgba(255,255,255,0.55); font-size: 0.82rem; }
+
+  .prayer-form {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 12px;
+    padding: 34px;
+  }
+  .prayer-form h3 { font-family: 'Playfair Display', serif; color: var(--white); font-size: 1.5rem; margin-bottom: 24px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .form-group label { font-size: 0.77rem; color: rgba(255,255,255,0.7); letter-spacing: 0.06em; font-weight: 500; }
+  .form-group input, .form-group select, .form-group textarea {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 6px;
+    padding: 11px 14px;
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--gold);
+    background: rgba(255,255,255,0.1);
+  }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
+  .form-group select option { background: var(--navy); color: var(--white); }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .form-check { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 20px; }
+  .form-check input[type="checkbox"] { margin-top: 2px; accent-color: var(--gold); width: 16px; height: 16px; }
+  .form-check label { font-size: 0.82rem; color: rgba(255,255,255,0.65); line-height: 1.4; }
+  .submit-prayer {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border: none;
+    border-radius: 50px;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: all 0.25s;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.35);
+  }
+  .submit-prayer:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.5); }
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+  }
+
+  /* ===== GALLERY ===== */
+  #gallery { background: var(--off-white); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 200px 200px;
+    gap: 12px;
+  }
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .gallery-item:first-child { grid-column: 1/3; grid-row: 1/3; }
+  .gallery-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+  }
+  .gallery-item:hover img { transform: scale(1.06); }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: rgba(13,27,62,0.55);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-overlay i { color: var(--white); font-size: 1.8rem; }
+
+  /* Lightbox */
+  .lightbox {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.9);
+    z-index: 9999;
+    align-items: center; justify-content: center;
+  }
+  .lightbox.active { display: flex; }
+  .lightbox img { max-width: 90vw; max-height: 85vh; object-fit: contain; border: 2px solid var(--gold); }
+  .lightbox-close {
+    position: absolute; top: 24px; right: 30px;
+    color: var(--white); font-size: 2rem; cursor: pointer;
+    background: none; border: none;
+  }
+
+  /* ===== GIVING ===== */
+  #giving { background: var(--white); }
+  .giving-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .giving-text .section-sub { margin-bottom: 28px; }
+  .giving-ways { display: flex; flex-direction: column; gap: 14px; }
+  .give-way {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 18px 20px;
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 8px;
+    transition: all 0.2s;
+  }
+  .give-way:hover { border-color: var(--gold); background: var(--off-white); }
+  .give-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: var(--gold-pale);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .give-icon i { color: var(--navy); font-size: 1.1rem; }
+  .give-info strong { color: var(--navy); font-size: 0.92rem; display: block; margin-bottom: 3px; }
+  .give-info span { font-size: 0.82rem; color: #666; }
+  .giving-card {
+    background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+    border: 1px solid rgba(201,168,76,0.25);
+    box-shadow: 0 8px 40px rgba(13,27,62,0.25);
+  }
+  .giving-card i { font-size: 2.5rem; color: var(--gold); margin-bottom: 16px; }
+  .giving-card h3 { font-family: 'Playfair Display', serif; color: var(--white); font-size: 1.6rem; margin-bottom: 10px; }
+  .giving-card p { color: rgba(255,255,255,0.65); font-size: 0.88rem; line-height: 1.6; margin-bottom: 28px; }
+  .amount-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 20px; }
+  .amount-btn {
+    padding: 10px 20px;
+    border: 1px solid rgba(201,168,76,0.35);
+    border-radius: 50px;
+    background: transparent;
+    color: var(--gold-light);
+    font-size: 0.88rem; font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+  }
+  .amount-btn:hover, .amount-btn.active {
+    background: var(--gold);
+    color: var(--navy);
+    border-color: var(--gold);
+  }
+  .custom-amount {
+    display: flex; align-items: center; gap: 0;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .custom-amount span {
+    padding: 12px 16px;
+    color: var(--gold);
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-right: 1px solid rgba(201,168,76,0.2);
+  }
+  .custom-amount input {
+    flex: 1; background: transparent; border: none;
+    padding: 12px 16px; color: var(--white);
+    font-size: 1rem; outline: none;
+    font-family: 'Inter', sans-serif;
+  }
+  .custom-amount input::placeholder { color: rgba(255,255,255,0.3); }
+  .give-now-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border: none; border-radius: 50px;
+    color: var(--navy); font-weight: 700;
+    font-size: 1rem; letter-spacing: 0.08em;
+    text-transform: uppercase; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 4px 24px rgba(201,168,76,0.4);
+    transition: all 0.25s;
+    font-family: 'Inter', sans-serif;
+  }
+  .give-now-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,168,76,0.6); }
+  .secure-note { margin-top: 12px; font-size: 0.73rem; color: rgba(255,255,255,0.45); }
+  .secure-note i { color: var(--gold); margin-right: 4px; }
+
+  /* ===== CONTACT ===== */
+  #contact { background: var(--off-white); }
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 20px; margin-top: 10px; }
+  .contact-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 20px;
+    background: var(--white);
+    border-radius: 8px;
+    border: 1px solid rgba(201,168,76,0.15);
+  }
+  .contact-icon {
+    width: 48px; height: 48px; flex-shrink: 0;
+    background: var(--navy);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .contact-icon i { color: var(--gold); font-size: 1.1rem; }
+  .contact-detail strong { color: var(--navy); font-size: 0.9rem; display: block; margin-bottom: 3px; }
+  .contact-detail span, .contact-detail a { font-size: 0.85rem; color: #666; line-height: 1.5; text-decoration: none; }
+  .contact-detail a:hover { color: var(--gold); }
+  .service-times {
+    background: var(--navy);
+    border-radius: 10px;
+    padding: 24px;
+    margin-top: 4px;
+  }
+  .service-times h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 1rem;
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .service-time-row {
+    display: flex; justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-size: 0.85rem;
+  }
+  .service-time-row:last-child { border-bottom: none; }
+  .service-time-row span:first-child { color: rgba(255,255,255,0.75); }
+  .service-time-row span:last-child { color: var(--gold-light); font-weight: 500; }
+
+  .contact-form-wrap { background: var(--white); border-radius: 12px; padding: 36px; border: 1px solid rgba(201,168,76,0.15); box-shadow: 0 4px 24px rgba(13,27,62,0.06); }
+  .contact-form-wrap h3 { font-family: 'Playfair Display', serif; color: var(--navy); font-size: 1.5rem; margin-bottom: 6px; }
+  .contact-form-wrap p { color: #666; font-size: 0.85rem; margin-bottom: 24px; }
+  .cf-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .cf-group label { font-size: 0.77rem; color: var(--navy); letter-spacing: 0.06em; font-weight: 600; }
+  .cf-group input, .cf-group select, .cf-group textarea {
+    border: 1px solid #DDD;
+    border-radius: 6px;
+    padding: 11px 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    color: var(--text-dark);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .cf-group input:focus, .cf-group select:focus, .cf-group textarea:focus { border-color: var(--gold); }
+  .cf-group textarea { resize: vertical; min-height: 100px; }
+  .cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .submit-contact {
+    width: 100%;
+    padding: 14px;
+    background: var(--navy);
+    border: none; border-radius: 50px;
+    color: var(--gold);
+    font-weight: 700; font-size: 0.9rem;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: all 0.25s; margin-top: 8px;
+    font-family: 'Inter', sans-serif;
+  }
+  .submit-contact:hover { background: var(--navy-light); transform: translateY(-1px); }
+
+  /* ===== MAP ===== */
+  .map-section { background: var(--navy); padding: 0; height: 300px; overflow: hidden; position: relative; }
+  .map-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 12px;
+  }
+  .map-placeholder i { color: var(--gold); font-size: 3rem; }
+  .map-placeholder p { color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+
+  /* ===== FOOTER ===== */
+  footer { background: var(--text-dark); color: rgba(255,255,255,0.7); padding: 70px 24px 0; }
+  .footer-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 50px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-brand .logo { margin-bottom: 16px; }
+  .footer-brand .logo-text strong { color: var(--white); }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.7; color: rgba(255,255,255,0.55); margin-bottom: 20px; }
+  .footer-social { display: flex; gap: 10px; }
+  .footer-social a {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold); font-size: 0.85rem; text-decoration: none;
+    transition: all 0.2s;
+  }
+  .footer-social a:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .footer-col h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--white); font-size: 1.05rem;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .footer-col ul li a {
+    text-decoration: none; color: rgba(255,255,255,0.55);
+    font-size: 0.85rem; transition: color 0.2s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .footer-col ul li a::before { content: '›'; color: var(--gold); }
+  .footer-col ul li a:hover { color: var(--gold); }
+  .footer-bottom {
+    max-width: 1200px; margin: 0 auto;
+    padding: 22px 0;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.78rem; color: rgba(255,255,255,0.35);
+    flex-wrap: wrap; gap: 10px;
+  }
+  .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+  /* ===== BACK TO TOP ===== */
+  .back-top {
+    position: fixed; bottom: 28px; right: 28px;
+    width: 46px; height: 46px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--navy); font-size: 1rem;
+    cursor: pointer; box-shadow: 0 4px 16px rgba(201,168,76,0.5);
+    opacity: 0; pointer-events: none;
+    transition: all 0.3s;
+    text-decoration: none;
+    z-index: 500;
+  }
+  .back-top.visible { opacity: 1; pointer-events: all; }
+  .back-top:hover { transform: translateY(-3px); }
+
+  /* ===== CALL TO ORDER MODAL ===== */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(13,27,62,0.85);
+    z-index: 2000;
+    align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: var(--white);
+    border-radius: 14px;
+    max-width: 520px; width: 100%;
+    padding: 42px;
+    position: relative;
+    border-top: 4px solid var(--gold);
+    animation: modalIn 0.3s ease;
+  }
+  @keyframes modalIn {
+    from { transform: scale(0.9) translateY(20px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+  }
+  .modal-close {
+    position: absolute; top: 16px; right: 20px;
+    background: none; border: none;
+    font-size: 1.4rem; color: var(--gray-mid);
+    cursor: pointer; transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--navy); }
+  .modal-icon { text-align: center; margin-bottom: 20px; }
+  .modal-icon i { font-size: 3rem; color: var(--gold); }
+  .modal h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--navy); font-size: 1.8rem;
+    text-align: center; margin-bottom: 8px;
+  }
+  .modal p { text-align: center; color: #666; font-size: 0.9rem; margin-bottom: 28px; line-height: 1.6; }
+  .modal-actions { display: flex; flex-direction: column; gap: 12px; }
+  .modal-btn {
+    padding: 14px 24px;
+    border-radius: 50px;
+    font-weight: 700; font-size: 0.88rem;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    cursor: pointer; text-align: center;
+    text-decoration: none; display: block;
+    transition: all 0.25s;
+    border: none;
+    font-family: 'Inter', sans-serif;
+  }
+  .modal-btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy); box-shadow: 0 4px 16px rgba(201,168,76,0.4); }
+  .modal-btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.5); }
+  .modal-btn-navy { background: var(--navy); color: var(--white); }
+  .modal-btn-navy:hover { background: var(--navy-light); }
+  .modal-btn-outline { background: transparent; color: var(--navy); border: 2px solid var(--gray-light); }
+  .modal-btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1024px) {
+    .ministries-grid { grid-template-columns: repeat(2, 1fr); }
+    .sermons-grid { grid-template-columns: repeat(2, 1fr); }
+    .leadership-grid { grid-template-columns: repeat(2, 1fr); gap: 30px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .about-img-wrap { max-width: 500px; }
+    .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+    .gallery-item:first-child { grid-column: 1/3; }
+    .events-layout { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 768px) {
+    .topbar { display: none; }
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--white); box-shadow: 0 8px 30px rgba(13,27,62,0.15); padding: 20px; gap: 4px; }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+    .hero-cross { display: none; }
+    .hero-stats { gap: 24px; }
+    .stat-divider { display: none; }
+    section { padding: 60px 20px; }
+    .ministries-grid { grid-template-columns: 1fr; }
+    .sermons-grid { grid-template-columns: 1fr; }
+    .leadership-grid { grid-template-columns: repeat(2, 1fr); }
+    .prayer-layout { grid-template-columns: 1fr; }
+    .giving-layout { grid-template-columns: 1fr; }
+    .contact-layout { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+    .gallery-item:first-child { grid-column: 1/3; grid-row: auto; height: 200px; }
+    .gallery-item { height: 160px; }
+    .form-row { grid-template-columns: 1fr; }
+    .cf-row { grid-template-columns: 1fr; }
+    .hero-ctas { flex-direction: column; align-items: flex-start; }
+    .events-layout { gap: 30px; }
+    .about-img-accent { display: none; }
+    .about-badge { left: 12px; }
+    .values-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .leadership-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-direction: column; gap: 16px; }
+    .amount-btns { flex-wrap: wrap; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-item:first-child { grid-column: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <span><i class="fa fa-clock"></i>Sunday Services: 8:00 AM · 10:30 AM · 6:00 PM</span>
+  <span><i class="fa fa-phone"></i>(555) 234-5678</span>
+  <span><i class="fa fa-map-marker-alt"></i>123 Grace Avenue, Springfield, IL 62701</span>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="logo">
+      <div class="logo-icon"><i class="fa fa-cross"></i></div>
+      <div class="logo-text">
+        <strong>Grace Community</strong>
+        <span>Church &nbsp;·&nbsp; Est. 1978</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#ministries">Ministries</a></li>
+      <li><a href="#sermons">Sermons</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#prayer">Prayer</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#giving" class="btn-give"><i class="fa fa-heart"></i> Give</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-cross"><i class="fa fa-cross"></i></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Welcome to Grace Community Church</div>
+    <h1 class="hero-title">Where <em>Faith</em> Meets<br/>Community &amp; Love</h1>
+    <p class="hero-verse">
+      "For I know the plans I have for you," declares the Lord, "plans to prosper you and not to harm you, plans to give you hope and a future."
+      <cite>— Jeremiah 29:11</cite>
+    </p>
+    <div class="hero-ctas">
+      <a href="#about" class="btn-primary"><i class="fa fa-church"></i> Plan Your Visit</a>
+      <button class="btn-secondary" onclick="openModal()"><i class="fa fa-play"></i> Watch Live</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">46+</div>
+        <div class="stat-label">Years of Ministry</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num">2,400+</div>
+        <div class="stat-label">Church Family</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num">18</div>
+        <div class="stat-label">Active Ministries</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num">52+</div>
+        <div class="stat-label">Countries Reached</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANNOUNCEMENT TICKER -->
+<div class="announcement-bar">
+  <div class="ticker-inner" id="ticker">
+    <span class="ticker-item"><i class="fa fa-bullhorn"></i> VBS Registration Now Open — July 14–18, 2026</span>
+    <span class="ticker-item"><i class="fa fa-music"></i> Christmas in July Concert — July 27, 7:00 PM</span>
+    <span class="ticker-item"><i class="fa fa-hands-praying"></i> 21 Days of Prayer — Begins July 1st</span>
+    <span class="ticker-item"><i class="fa fa-globe"></i> Mission Trip to Guatemala — Applications Due June 30</span>
+    <span class="ticker-item"><i class="fa fa-utensils"></i> Community BBQ &amp; Picnic — July 4th, 12 PM</span>
+    <span class="ticker-item"><i class="fa fa-book-bible"></i> New Bible Study: Romans — Starting July 9</span>
+    <span class="ticker-item"><i class="fa fa-bullhorn"></i> VBS Registration Now Open — July 14–18, 2026</span>
+    <span class="ticker-item"><i class="fa fa-music"></i> Christmas in July Concert — July 27, 7:00 PM</span>
+    <span class="ticker-item"><i class="fa fa-hands-praying"></i> 21 Days of Prayer — Begins July 1st</span>
+    <span class="ticker-item"><i class="fa fa-globe"></i> Mission Trip to Guatemala — Applications Due June 30</span>
+    <span class="ticker-item"><i class="fa fa-utensils"></i> Community BBQ &amp; Picnic — July 4th, 12 PM</span>
+    <span class="ticker-item"><i class="fa fa-book-bible"></i> New Bible Study: Romans — Starting July 9</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <div class="about-badge">
+          <strong>46</strong>
+          <span>Years of Grace</span>
+        </div>
+        <img class="about-img-main" src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=700&q=80" alt="Grace Community Church building" />
+        <div class="about-img-accent"></div>
+      </div>
+      <div>
+        <div class="section-tag"><i class="fa fa-cross"></i> Who We Are</div>
+        <div class="gold-line"></div>
+        <h2 class="section-title">A Family Rooted<br/>in God's Grace</h2>
+        <p class="section-sub">Since 1978, Grace Community Church has been a beacon of hope in Springfield. We are a diverse, Christ-centered family committed to worshipping God, growing in His Word, and serving our community with love.</p>
+        <p style="font-size:0.9rem;color:#555;line-height:1.7;margin-bottom:28px;">Our doors are open to all — regardless of where you've been or what you've been through. We believe every person is created in the image of God and has a purpose worth discovering. Come as you are, and grow into who God made you to be.</p>
+        <div class="values-grid">
+          <div class="value-card"><i class="fa fa-bible"></i><h4>Biblical Truth</h4><p>Grounded in the authority of Scripture in all we do and teach.</p></div>
+          <div class="value-card"><i class="fa fa-heart"></i><h4>Authentic Worship</h4><p>Heartfelt praise that honors God in spirit and truth.</p></div>
+          <div class="value-card"><i class="fa fa-users"></i><h4>Genuine Community</h4><p>Life-giving relationships built on trust, care, and belonging.</p></div>
+          <div class="value-card"><i class="fa fa-globe"></i><h4>Global Mission</h4><p>Sharing the Gospel from Springfield to the ends of the earth.</p></div>
+        </div>
+        <a href="#contact" class="btn-primary" style="margin-top:28px;display:inline-flex;"><i class="fa fa-calendar"></i> Plan Your Visit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MINISTRIES -->
+<section id="ministries">
+  <div class="section-inner">
+    <div class="section-tag"><i class="fa fa-hands-holding-heart"></i> Serving Together</div>
+    <div class="gold-line"></div>
+    <h2 class="section-title">Our Ministries</h2>
+    <p class="section-sub">We believe every member is gifted to serve. Explore our vibrant ministries and find your place to grow, connect, and make a difference.</p>
+    <div class="ministries-grid">
+      <div class="ministry-card">
+        <div class="ministry-img">
+          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=500&q=80" alt="Children's Ministry" />
+          <div class="ministry-img-overlay"></div>
+          <div class="ministry-icon-badge"><i class="fa fa-child"></i></div>
+        </div>
+        <div class="ministry-body">
+          <h3>Children's Ministry</h3>
+          <p>A safe, fun, and faith-building environment for kids ages 0–12. Weekly programs include GraceKids Sunday School, VBS, and youth camps that plant seeds of faith early.</p>
+          <a href="#contact">Learn More <i class="fa fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="ministry-card">
+        <div class="ministry-img">
+          <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?w=500&q=80" alt="Youth Ministry" />
+          <div class="ministry-img-overlay"></div>
+          <div class="ministry-icon-badge"><i class="fa fa-fire"></i></div>
+        </div>
+        <div class="ministry-body">
+          <h3>Youth Ministry</h3>
+          <p>GraceGeneration for teens 13–18. Weekly meetings, retreats, mission trips, and mentorship programs that help young people build a lasting faith for life.</p>
+          <a href="#contact">Learn More <i class="fa fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="ministry-card">
+        <div class="ministry-img">
+          <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=500&q=80" alt="Worship Ministry" />
+          <div class="ministry-img-overlay"></div>
+          <div class="ministry-icon-badge"><i class="fa fa-music"></i></div>
+        </div>
+        <div class="ministry-body">
+          <h3>Worship Ministry</h3>
+          <p>Our worship team leads the congregation into the presence of God through music, arts, and creative expression. Join choir, band, or media team.</p>
+          <a href="#contact">Learn More <i class="fa fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="ministry-card">
+        <div class="ministry-img">
+          <img src="https://images.unsplash.com/photo-1609220136736-443140cffec6?w=500&q=80" alt="Women's Ministry" />
+          <div class="ministry-img-overlay"></div>
+          <div class="ministry-icon-badge"><i class="fa fa-female"></i></div>
+        </div>
+        <div class="ministry-body">
+          <h3>Women's Ministry</h3>
+          <p>GraceWomen fosters deep friendships, spiritual growth, and community service. Bible studies, prayer circles, conferences, and women's retreats year-round.</p>
+          <a href="#contact">Learn More <i class="fa fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="ministry-card">
+        <div class="ministry-img">
+          <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=500&q=80" alt="Men's Ministry" />
+          <div class="ministry-img-overlay"></div>
+          <div class="ministry-icon-badge"><i class="fa fa-male"></i></div>
+        </div>
+        <div class="ministry-body">
+          <h3>Men's Ministry</h3>
+          <p>Iron sharpening iron. GraceMen meets weekly for accountability, discipleship, and service projects. Monthly breakfasts and an annual men's retreat.</p>
+          <a href="#contact">Learn More <i class="fa fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="ministry-card">
+        <div class="ministry-img">
+          <img src="https://images.unsplash.com/photo-1593113630400-ea4288922559?w=500&q=80" alt="Community Outreach" />
+          <div class="ministry-img-overlay"></div>
+          <div class="ministry-icon-badge"><i class="fa fa-hands-helping"></i></div>
+        </div>
+        <div class="ministry-body">
+          <h3>Community Outreach</h3>
+          <p>We serve Springfield through food drives, homeless ministry, prison outreach, and medical missions abroad. Love in action, every single week.</p>
+          <a href="#contact">Learn More <i class="fa fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERMONS -->
+<section id="sermons">
+  <div class="section-inner">
+    <div class="section-tag" style="color:var(--gold-light)"><i class="fa fa-video"></i> The Word</div>
+    <div class="gold-line"></div>
+    <h2 class="section-title">Recent Sermons</h2>
+    <p class="section-sub">Be strengthened by the Word of God. Watch, listen, or read our latest messages from Sunday services and special events.</p>
+    <div class="sermons-grid">
+      <div class="sermon-card">
+        <div class="sermon-video">
+          <img class="sermon-thumb" src="https://images.unsplash.com/photo-1541522870-d5f2dbf2e23e?w=500&q=80" alt="Sermon" />
+          <div class="play-btn" onclick="openModal()"><i class="fa fa-play"></i></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-date">June 15, 2026</div>
+          <h3>"Walking in Renewed Faith"</h3>
+          <p>Series: Living the Abundant Life · Romans 12:1–2</p>
+          <div class="sermon-meta">
+            <span class="sermon-speaker"><i class="fa fa-user"></i> Pastor James Whitfield</span>
+            <div class="sermon-actions">
+              <a href="#" title="Download"><i class="fa fa-download"></i></a>
+              <a href="#" title="Share"><i class="fa fa-share"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sermon-card">
+        <div class="sermon-video">
+          <img class="sermon-thumb" src="https://images.unsplash.com/photo-1438032005730-c779502df39b?w=500&q=80" alt="Sermon" />
+          <div class="play-btn" onclick="openModal()"><i class="fa fa-play"></i></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-date">June 8, 2026</div>
+          <h3>"The Power of Persistent Prayer"</h3>
+          <p>Series: Conversations with God · Luke 18:1–8</p>
+          <div class="sermon-meta">
+            <span class="sermon-speaker"><i class="fa fa-user"></i> Pastor Sarah Okafor</span>
+            <div class="sermon-actions">
+              <a href="#" title="Download"><i class="fa fa-download"></i></a>
+              <a href="#" title="Share"><i class="fa fa-share"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sermon-card">
+        <div class="sermon-video">
+          <img class="sermon-thumb" src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=500&q=80" alt="Sermon" />
+          <div class="play-btn" onclick="openModal()"><i class="fa fa-play"></i></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-date">June 1, 2026</div>
+          <h3>"Grace Sufficient for Today"</h3>
+          <p>Series: His Mercies Are New · 2 Corinthians 12:9</p>
+          <div class="sermon-meta">
+            <span class="sermon-speaker"><i class="fa fa-user"></i> Pastor James Whitfield</span>
+            <div class="sermon-actions">
+              <a href="#" title="Download"><i class="fa fa-download"></i></a>
+              <a href="#" title="Share"><i class="fa fa-share"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px;">
+      <a href="#contact" class="btn-primary"><i class="fa fa-archive"></i> View All Sermons</a>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <div class="section-inner">
+    <div class="section-tag"><i class="fa fa-calendar-alt"></i> Community Life</div>
+    <div class="gold-line"></div>
+    <h2 class="section-title">Upcoming Events</h2>
+    <p class="section-sub">Stay connected and be part of what God is doing at Grace Community.</p>
+    <div class="events-layout">
+      <div class="events-list">
+        <div class="event-item">
+          <div class="event-date-box"><div class="eday">22</div><div class="emon">Jun</div></div>
+          <div class="event-info">
+            <h4>Sunday Morning Worship</h4>
+            <p>Join us for two powerful services as we continue the series "Living the Abundant Life." Childcare provided for all ages.</p>
+            <div class="event-tags">
+              <span class="event-tag tag-gold">Worship</span>
+              <span class="event-tag tag-navy">Weekly</span>
+              <span class="event-time"><i class="fa fa-clock"></i> 8:00 AM &amp; 10:30 AM</span>
+            </div>
+          </div>
+        </div>
+        <div class="event-item">
+          <div class="event-date-box"><div class="eday">25</div><div class="emon">Jun</div></div>
+          <div class="event-info">
+            <h4>Mid-Week Bible Study: Romans</h4>
+            <p>A deep-dive into the book of Romans led by Elder Thomas Green. All are welcome — bring your Bible and a friend!</p>
+            <div class="event-tags">
+              <span class="event-tag tag-gold">Bible Study</span>
+              <span class="event-time"><i class="fa fa-clock"></i> 6:30 PM – 8:00 PM</span>
+            </div>
+          </div>
+        </div>
+        <div class="event-item">
+          <div class="event-date-box"><div class="eday">4</div><div class="emon">Jul</div></div>
+          <div class="event-info">
+            <h4>Independence Day Community BBQ</h4>
+            <p>Celebrate freedom together! Food, games, live music, and a special prayer for our nation. Open to the whole community — invite your neighbors!</p>
+            <div class="event-tags">
+              <span class="event-tag tag-gold">Community</span>
+              <span class="event-tag tag-navy">Free Event</span>
+              <span class="event-time"><i class="fa fa-clock"></i> 12:00 PM – 5:00 PM</span>
+            </div>
+          </div>
+        </div>
+        <div class="event-item">
+          <div class="event-date-box"><div class="eday">14</div><div class="emon">Jul</div></div>
+          <div class="event-info">
+            <h4>Vacation Bible School 2026</h4>
+            <p>This year's theme: "Kingdom Quest!" Five days of Scripture, crafts, songs, and adventure for kids ages 4–12. Register online today!</p>
+            <div class="event-tags">
+              <span class="event-tag tag-gold">Children</span>
+              <span class="event-tag tag-navy">5 Days</span>
+              <span class="event-time"><i class="fa fa-clock"></i> 9:00 AM – 12:00 PM</span>
+            </div>
+          </div>
+        </div>
+        <div class="event-item">
+          <div class="event-date-box"><div class="eday">27</div><div class="emon">Jul</div></div>
+          <div class="event-info">
+            <h4>Christmas in July Worship Concert</h4>
+            <p>An extraordinary evening of Christmas carols and worship music led by our Grace Choir and Orchestra. Refreshments served after.</p>
+            <div class="event-tags">
+              <span class="event-tag tag-gold">Music</span>
+              <span class="event-time"><i class="fa fa-clock"></i> 7:00 PM – 9:30 PM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini Calendar -->
+      <div>
+        <div class="mini-cal">
+          <div class="cal-header">
+            <button class="cal-nav" onclick="prevMonth()">&#8249;</button>
+            <h3 id="calTitle">June 2026</h3>
+            <button class="cal-nav" onclick="nextMonth()">&#8250;</button>
+          </div>
+          <div class="cal-days-head">
+            <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+          </div>
+          <div class="cal-days" id="calDays"></div>
+          <div class="upcoming-tag">
+            <h4>Highlighted Dates</h4>
+            <div class="upcoming-mini">
+              <div class="um-item"><div class="um-dot"></div><div><strong>Jun 22</strong><span>Sunday Worship Services</span></div></div>
+              <div class="um-item"><div class="um-dot"></div><div><strong>Jun 25</strong><span>Mid-Week Bible Study</span></div></div>
+              <div class="um-item"><div class="um-dot"></div><div><strong>Jul 4</strong><span>Community BBQ Picnic</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership">
+  <div class="section-inner">
+    <div class="section-tag"><i class="fa fa-crown"></i> Shepherding the Flock</div>
+    <div class="gold-line"></div>
+    <h2 class="section-title">Our Leadership</h2>
+    <p class="section-sub">Godly leaders who serve with humility, integrity, and a passionate love for God and His people.</p>
+    <div class="leadership-grid">
+      <div class="leader-card">
+        <img class="leader-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" alt="Pastor James Whitfield" />
+        <div class="leader-name">Pastor James Whitfield</div>
+        <div class="leader-role">Senior Pastor</div>
+        <p class="leader-bio">A servant of God for over 25 years, Pastor James leads with vision, compassion, and unwavering faith.</p>
+        <div class="leader-social">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fa fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="leader-card">
+        <img class="leader-img" src="https://images.unsplash.com/photo-1494790108755-2616b612b647?w=300&q=80" alt="Pastor Sarah Okafor" />
+        <div class="leader-name">Pastor Sarah Okafor</div>
+        <div class="leader-role">Associate Pastor</div>
+        <p class="leader-bio">Pastor Sarah oversees discipleship programs and women's ministry with warmth, wisdom, and grace.</p>
+        <div class="leader-social">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fa fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="leader-card">
+        <img class="leader-img" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&q=80" alt="Elder Thomas Green" />
+        <div class="leader-name">Elder Thomas Green</div>
+        <div class="leader-role">Head Elder</div>
+        <p class="leader-bio">Elder Thomas has been a pillar of Grace Community for 18 years, guiding the elder board with wisdom and prayer.</p>
+        <div class="leader-social">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fa fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="leader-card">
+        <img class="leader-img" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&q=80" alt="Minister Grace Chen" />
+        <div class="leader-name">Minister Grace Chen</div>
+        <div class="leader-role">Worship Director</div>
+        <p class="leader-bio">Grace leads our praise and worship with extraordinary musical gifting and a heart fully surrendered to God.</p>
+        <div class="leader-social">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fa fa-envelope"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRAYER REQUEST -->
+<section id="prayer">
+  <div class="section-inner">
+    <div class="section-tag" style="color:var(--gold-light)"><i class="fa fa-hands-praying"></i> Intercession</div>
+    <div class="gold-line"></div>
+    <h2 class="section-title">Prayer Request</h2>
+    <p class="section-sub">You are never alone in your struggles. Share your prayer request and let our prayer team stand in agreement with you.</p>
+    <div class="prayer-layout">
+      <div>
+        <p class="prayer-verse">
+          "Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God."
+          <cite>— Philippians 4:6</cite>
+        </p>
+        <div class="prayer-promises">
+          <div class="promise-item">
+            <div class="promise-icon"><i class="fa fa-lock"></i></div>
+            <div class="promise-text"><strong>100% Confidential</strong><span>Your request is held in the strictest confidence by our prayer team.</span></div>
+          </div>
+          <div class="promise-item">
+            <div class="promise-icon"><i class="fa fa-users"></i></div>
+            <div class="promise-text"><strong>Prayer Team of 40+</strong><span>Dedicated intercessors pray over every request received.</span></div>
+          </div>
+          <div class="promise-item">
+            <div class="promise-icon"><i class="fa fa-calendar"></i></div>
+            <div class="promise-text"><strong>Weekly Prayer Meetings</strong><span>Tuesdays at 6 AM and Thursdays at 7 PM — join us in person or online.</span></div>
+          </div>
+          <div class="promise-item">
+            <div class="promise-icon"><i class="fa fa-heart"></i></div>
+            <div class="promise-text"><strong>Personal Follow-up</strong><span>A care pastor will reach out to you within 24 hours if requested.</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="prayer-form">
+        <h3>Submit Your Request</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="prayerFirst" placeholder="Your first name" />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="prayerLast" placeholder="Your last name" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="prayerEmail" placeholder="your@email.com" />
+        </div>
+        <div class="form-group">
+          <label>Prayer Category</label>
+          <select id="prayerCat">
+            <option value="">Select a category...</option>
+            <option>Health &amp; Healing</option>
+            <option>Family &amp; Relationships</option>
+            <option>Financial Breakthrough</option>
+            <option>Salvation of a Loved One</option>
+            <option>Emotional &amp; Mental Wellness</option>
+            <option>Career &amp; Purpose</option>
+            <option>Marriage &amp; Restoration</option>
+            <option>Grief &amp; Loss</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your Prayer Request</label>
+          <textarea id="prayerText" placeholder="Share what's on your heart. Be as detailed as you'd like — we're here to pray with you..."></textarea>
+        </div>
+        <div class="form-check">
+          <input type="checkbox" id="prayerPrivate" />
+          <label for="prayerPrivate">Keep this request private — share only with the pastoral prayer team, not the public prayer board.</label>
+        </div>
+        <div class="form-check">
+          <input type="checkbox" id="prayerFollowup" />
+          <label for="prayerFollowup">I'd like a pastor to follow up with me personally within 24 hours.</label>
+        </div>
+        <button class="submit-prayer" onclick="submitPrayer()">
+          <i class="fa fa-hands-praying"></i> Submit Prayer Request
+        </button>
+        <div class="success-msg" id="prayerSuccess">
+          <i class="fa fa-check-circle" style="font-size:2rem;display:block;margin-bottom:10px;"></i>
+          Your prayer request has been received. Our team is already praying for you. 🙏
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-inner">
+    <div class="section-tag"><i class="fa fa-images"></i> Life Together</div>
+    <div class="gold-line"></div>
+    <h2 class="section-title">Our Photo Gallery</h2>
+    <p class="section-sub">Glimpses of community life at Grace — moments of worship, fellowship, service, and celebration.</p>
+    <div class="gallery-grid">
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1200&q=80')">
+        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800&q=80" alt="Worship service" />
+        <div class="gallery-overlay"><i class="fa fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80')">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=500&q=80" alt="Youth group" />
+        <div class="gallery-overlay"><i class="fa fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1609220136736-443140cffec6?w=800&q=80')">
+        <img src="https://images.unsplash.com/photo-1609220136736-443140cffec6?w=500&q=80" alt="Women's ministry" />
+        <div class="gallery-overlay"><i class="fa fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1438032005730-c779502df39b?w=800&q=80')">
+        <img src="https://images.unsplash.com/photo-1438032005730-c779502df39b?w=500&q=80" alt="Church community" />
+        <div class="gallery-overlay"><i class="fa fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1593113630400-ea4288922559?w=800&q=80')">
+        <img src="https://images.unsplash.com/photo-1593113630400-ea4288922559?w=500&q=80" alt="Outreach" />
+        <div class="gallery-overlay"><i class="fa fa-expand"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GIVING -->
+<section id="giving">
+  <div class="section-inner">
+    <div class="giving-layout">
+      <div class="giving-text">
+        <div class="section-tag"><i class="fa fa-hand-holding-heart"></i> Generosity</div>
+        <div class="gold-line"></div>
+        <h2 class="section-title">Online Giving</h2>
+        <p class="section-sub">Your generosity fuels the work of the Kingdom — from local outreach to global missions. Give cheerfully and watch God multiply it.</p>
+        <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;color:var(--navy);margin-bottom:28px;line-height:1.5;">
+          "Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver."<br/><span style="font-style:normal;font-size:0.82rem;color:var(--gold);letter-spacing:0.1em;">— 2 Corinthians 9:7</span>
+        </p>
+        <div class="giving-ways">
+          <div class="give-way">
+            <div class="give-icon"><i class="fa fa-credit-card"></i></div>
+            <div class="give-info"><strong>Online (Credit/Debit Card)</strong><span>Fast, secure giving via our encrypted payment portal. One-time or recurring.</span></div>
+          </div>
+          <div class="give-way">
+            <div class="give-icon"><i class="fab fa-paypal"></i></div>
+            <div class="give-info"><strong>PayPal &amp; Digital Wallets</strong><span>Give via PayPal, Apple Pay, Google Pay, or Venmo (@GraceCommunity).</span></div>
+          </div>
+          <div class="give-way">
+            <div class="give-icon"><i class="fa fa-university"></i></div>
+            <div class="give-info"><strong>Bank Transfer (ACH)</strong><span>Set up a recurring direct bank transfer. Contact the church office for details.</span></div>
+          </div>
+          <div class="give-way">
+            <div class="give-icon"><i class="fa fa-envelope"></i></div>
+            <div class="give-info"><strong>By Mail</strong><span>Checks payable to "Grace Community Church" — PO Box 4521, Springfield, IL 62701.</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="giving-card">
+        <i class="fa fa-hand-holding-heart"></i>
+        <h3>Make a Gift Today</h3>
+        <p>Your contribution makes an eternal difference in this community and around the world.</p>
+        <div class="amount-btns">
+          <button class="amount-btn" onclick="setAmount(this,'25')">$25</button>
+          <button class="amount-btn active" onclick="setAmount(this,'50')">$50</button>
+          <button class="amount-btn" onclick="setAmount(this,'100')">$100</button>
+          <button class="amount-btn" onclick="setAmount(this,'250')">$250</button>
+          <button class="amount-btn" onclick="setAmount(this,'500')">$500</button>
+          <button class="amount-btn" onclick="setAmount(this,'')">Custom</button>
+        </div>
+        <div class="custom-amount">
+          <span>$</span>
+          <input type="number" id="giveAmount" value="50" placeholder="Enter amount" min="1" />
+        </div>
+        <div style="display:flex;gap:10px;margin-bottom:18px;">
+          <select id="giveFreq" style="flex:1;background:rgba(255,255,255,0.07);border:1px solid rgba(201,168,76,0.25);border-radius:6px;padding:10px 12px;color:var(--white);font-family:'Inter',sans-serif;font-size:0.85rem;outline:none;">
+            <option>One-time Gift</option>
+            <option>Weekly</option>
+            <option>Bi-weekly</option>
+            <option>Monthly</option>
+            <option>Annually</option>
+          </select>
+          <select id="giveFund" style="flex:1;background:rgba(255,255,255,0.07);border:1px solid rgba(201,168,76,0.25);border-radius:6px;padding:10px 12px;color:var(--white);font-family:'Inter',sans-serif;font-size:0.85rem;outline:none;">
+            <option>General Fund</option>
+            <option>Building Fund</option>
+            <option>Missions Fund</option>
+            <option>Children's Ministry</option>
+            <option>Benevolence Fund</option>
+          </select>
+        </div>
+        <button class="give-now-btn" onclick="processGiving()">
+          <i class="fa fa-heart"></i> Give Now
+        </button>
+        <p class="secure-note"><i class="fa fa-lock"></i> 256-bit SSL encrypted · Tax-deductible · Receipt emailed</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-tag"><i class="fa fa-envelope"></i> Get in Touch</div>
+    <div class="gold-line"></div>
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-sub">We'd love to hear from you. Reach out with any questions, needs, or simply to say hello!</p>
+    <div class="contact-layout">
+      <div>
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fa fa-map-marker-alt"></i></div>
+            <div class="contact-detail">
+              <strong>Our Address</strong>
+              <span>123 Grace Avenue<br/>Springfield, IL 62701<br/>United States</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fa fa-phone"></i></div>
+            <div class="contact-detail">
+              <strong>Phone Number</strong>
+              <a href="tel:+15552345678">(555) 234-5678</a><br/>
+              <span style="font-size:0.78rem;">Office Hours: Mon–Fri 9 AM – 5 PM</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fa fa-envelope"></i></div>
+            <div class="contact-detail">
+              <strong>Email Us</strong>
+              <a href="mailto:hello@gracecommunitychurch.org">hello@gracecommunitychurch.org</a><br/>
+              <a href="mailto:prayer@gracecommunitychurch.org">prayer@gracecommunitychurch.org</a>
+            </div>
+          </div>
+        </div>
+        <div class="service-times" style="margin-top:20px;">
+          <h4><i class="fa fa-clock"></i> Service Times</h4>
+          <div class="service-time-row"><span>Sunday Morning (1st)</span><span>8:00 AM</span></div>
+          <div class="service-time-row"><span>Sunday Morning (2nd)</span><span>10:30 AM</span></div>
+          <div class="service-time-row"><span>Sunday Evening</span><span>6:00 PM</span></div>
+          <div class="service-time-row"><span>Tuesday Prayer</span><span>6:00 AM</span></div>
+          <div class="service-time-row"><span>Wednesday Bible Study</span><span>6:30 PM</span></div>
+          <div class="service-time-row"><span>Thursday Prayer</span><span>7:00 PM</span></div>
+        </div>
+      </div>
+      <div class="contact-form-wrap">
+        <h3>Send Us a Message</h3>
+        <p>Fill out the form below and we'll get back to you within one business day.</p>
+        <div class="cf-row">
+          <div class="cf-group"><label>First Name</label><input type="text" id="cfFirst" placeholder="First name" /></div>
+          <div class="cf-group"><label>Last Name</label><input type="text" id="cfLast" placeholder="Last name" /></div>
+        </div>
+        <div class="cf-group"><label>Email</label><input type="email" id="cfEmail" placeholder="your@email.com" /></div>
+        <div class="cf-group"><label>Phone (optional)</label><input type="tel" id="cfPhone" placeholder="(555) 000-0000" /></div>
+        <div class="cf-group">
+          <label>Subject</label>
+          <select id="cfSubject">
+            <option>General Inquiry</option>
+            <option>Plan My Visit</option>
+            <option>Prayer Request</option>
+            <option>Baptism / Membership</option>
+            <option>Counseling</option>
+            <option>Volunteer</option>
+            <option>Giving / Finance</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="cf-group"><label>Message</label><textarea id="cfMessage" placeholder="How can we serve you?"></textarea></div>
+        <button class="submit-contact" onclick="submitContact()">
+          <i class="fa fa-paper-plane"></i> Send Message
+        </button>
+        <div id="contactSuccess" style="display:none;text-align:center;padding:16px;color:var(--navy);font-family:'Playfair Display',serif;margin-top:10px;">
+          <i class="fa fa-check-circle" style="color:var(--gold);font-size:1.8rem;display:block;margin-bottom:8px;"></i>
+          Message sent! We'll be in touch within one business day.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP PLACEHOLDER -->
+<div class="map-section">
+  <div class="map-placeholder">
+    <i class="fa fa-map-marked-alt"></i>
+    <p>123 Grace Avenue, Springfield, IL 62701 — <a href="https://maps.google.com" target="_blank" style="color:var(--gold);">Get Directions</a></p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#home" class="logo">
+        <div class="logo-icon"><i class="fa fa-cross"></i></div>
+        <div class="logo-text">
+          <strong>Grace Community</strong>
+          <span>Church &nbsp;·&nbsp; Est. 1978</span>
+        </div>
+      </a>
+      <p>A welcoming, Christ-centered community in Springfield, IL. We exist to worship God, grow in faith, and serve our neighbors with the love of Jesus.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-spotify"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#ministries">Ministries</a></li>
+        <li><a href="#sermons">Sermons</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#leadership">Leadership</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="#prayer">Prayer Request</a></li>
+        <li><a href="#gallery">Photo Gallery</a></li>
+        <li><a href="#giving">Online Giving</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#contact">Plan a Visit</a></li>
+        <li><a href="#contact">Volunteer</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Office Hours</h4>
+      <ul>
+        <li><a href="#">Monday – Friday: 9 AM – 5 PM</a></li>
+        <li><a href="#">Saturday: 10 AM – 2 PM</a></li>
+        <li><a href="#">Sunday: 7 AM – 1 PM</a></li>
+      </ul>
+      <div style="margin-top:20px;">
+        <h4>Newsletter</h4>
+        <div style="display:flex;gap:0;margin-top:8px;">
+          <input type="email" placeholder="Your email" style="flex:1;padding:10px 12px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.06);color:var(--white);border-radius:6px 0 0 6px;font-size:0.82rem;outline:none;font-family:'Inter',sans-serif;" />
+          <button onclick="this.textContent='✓'" style="padding:10px 14px;background:var(--gold);border:none;border-radius:0 6px 6px 0;color:var(--navy);font-weight:700;cursor:pointer;font-size:0.82rem;">Go</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Grace Community Church. All rights reserved.</span>
+    <span><a href="#">Privacy Policy</a> · <a href="#">Terms of Use</a> · <a href="#">Accessibility</a></span>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<a href="#home" class="back-top" id="backTop"><i class="fa fa-chevron-up"></i></a>
+
+<!-- CALL TO ORDER / LIVE MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">&#10005;</button>
+    <div class="modal-icon"><i class="fa fa-broadcast-tower"></i></div>
+    <h2>Join Us Live</h2>
+    <p>Watch our Sunday worship services live online, access past sermon recordings, or get directions to join us in person this week.</p>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-gold" onclick="watchLive()"><i class="fa fa-play"></i> &nbsp; Watch Live Stream</button>
+      <a href="#sermons" class="modal-btn modal-btn-navy" onclick="closeModal()"><i class="fa fa-archive"></i> &nbsp; Browse Sermon Archive</a>
+      <a href="#contact" class="modal-btn modal-btn-outline" onclick="closeModal()"><i class="fa fa-map-marker-alt"></i> &nbsp; Visit Us in Person</a>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">&#10005;</button>
+  <img id="lightboxImg" src="" alt="Gallery image" onclick="event.stopPropagation()" />
+</div>
+
+<script>
+  // ===== NAV TOGGLE =====
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  // ===== BACK TO TOP =====
+  const backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', () => {
+    backTop.classList.toggle('visible', window.scrollY > 400);
+  });
+
+  // ===== MODAL =====
+  function openModal() {
+    document.getElementById('modal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('modal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  function watchLive() {
+    closeModal();
+    alert('Live stream would open here in a new tab. Connect your streaming platform (YouTube, Vimeo, etc.) to this button.');
+  }
+  document.getElementById('modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  // ===== LIGHTBOX =====
+  function openLightbox(src) {
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  // ===== GIVING =====
+  function setAmount(btn, val) {
+    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('giveAmount').value = val;
+    if (!val) document.getElementById('giveAmount').focus();
+  }
+  function processGiving() {
+    const amt = document.getElementById('giveAmount').value;
+    const freq = document.getElementById('giveFreq').value;
+    const fund = document.getElementById('giveFund').value;
+    if (!amt || amt < 1) { alert('Please enter a valid gift amount.'); return; }
+    alert(`Thank you for your generous gift of $${amt} (${freq}) to the ${fund}!\n\nYou would now be redirected to our secure payment processor. God bless you! 🙏`);
+  }
+
+  // ===== PRAYER FORM =====
+  function submitPrayer() {
+    const name = document.getElementById('prayerFirst').value.trim();
+    const prayer = document.getElementById('prayerText').value.trim();
+    if (!name) { alert('Please enter your first name.'); return; }
+    if (!prayer) { alert('Please share your prayer request.'); return; }
+    document.getElementById('prayerSuccess').style.display = 'block';
+    document.querySelector('.submit-prayer').style.display = 'none';
+    document.getElementById('prayerFirst').value = '';
+    document.getElementById('prayerLast').value = '';
+    document.getElementById('prayerEmail').value = '';
+    document.getElementById('prayerText').value = '';
+  }
+
+  // ===== CONTACT FORM =====
+  function submitContact() {
+    const email = document.getElementById('cfEmail').value.trim();
+    const msg = document.getElementById('cfMessage').value.trim();
+    if (!email) { alert('Please enter your email address.'); return; }
+    if (!msg) { alert('Please enter a message.'); return; }
+    document.getElementById('contactSuccess').style.display = 'block';
+    document.querySelector('.submit-contact').style.display = 'none';
+  }
+
+  // ===== MINI CALENDAR =====
+  let calYear = 2026, calMonth = 5; // June = index 5
+  const eventDays = { '2026-5': [22, 25, 29], '2026-6': [4, 9, 14, 27] };
+
+  function renderCalendar() {
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    document.getElementById('calTitle').textContent = `${months[calMonth]} ${calYear}`;
+    const firstDay = new Date(calYear, calMonth, 1).getDay();
+    const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+    const today = new Date();
+    const key = `${calYear}-${calMonth}`;
+    const events = eventDays[key] || [];
+    let html = '';
+    for (let i = 0; i < firstDay; i++) html += `<div class="cal-day empty"></div>`;
+    for (let d = 1; d <= daysInMonth; d++) {
+      const isToday = (calYear === today.getFullYear() && calMonth === today.getMonth() && d === today.getDate());
+      const hasEv = events.includes(d);
+      html += `<div class="cal-day${isToday?' today':''}${hasEv?' has-event':''}">${d}</div>`;
+    }
+    document.getElementById('calDays').innerHTML = html;
+  }
+  function prevMonth() {
+    calMonth--;
+    if (calMonth < 0) { calMonth = 11; calYear--; }
+    renderCalendar();
+  }
+  function nextMonth() {
+    calMonth++;
+    if (calMonth > 11) { calMonth = 0; calYear++; }
+    renderCalendar();
+  }
+  renderCalendar();
+
+  // ===== SMOOTH SECTION REVEAL =====
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.ministry-card, .sermon-card, .event-item, .leader-card, .value-card, .give-way').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
